@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Snippet: {{ snippet.title }}{% endblock %}
+
+{% block content %}
+    <h1>Edit Snippet: {{ snippet.title }}</h1>
+    
+    <div class="form-card">
+        <form method="POST" action="{{ url_for('edit_snippet', snippet_id=snippet.id) }}">
+            
+            <div class="input-group">
+                <label for="title">Title:</label>
+                <input type="text" id="title" name="title" value="{{ snippet.title }}" required>
+            </div>
+
+            <div class="input-group">
+                <label for="language">Language (e.g., 'python', 'javascript'):</label>
+                <input type="text" id="language" name="language" value="{{ snippet.language | default('', true) }}" placeholder="Optional, helps with highlighting">
+            </div>
+
+            <div class="input-group">
+                <label for="tags">Tags (comma-separated, no spaces, e.g., 'flask,db,utility'):</label>
+                {# This relies on current_tags being passed as a comma-separated string #}
+                <input type="text" id="tags" name="tags" value="{{ current_tags }}" placeholder="Optional">
+            </div>
+
+            <div class="input-group">
+                <label for="code">Code Snippet:</label>
+                <textarea id="code" name="code" rows="18" required style="font-family: monospace;">{{ snippet.code }}</textarea>
+            </div>
+
+            <button type="submit" class="cta-button">
+                Save Changes &rarr;
+            </button>
+        </form>
+    </div>
+{% endblock %}

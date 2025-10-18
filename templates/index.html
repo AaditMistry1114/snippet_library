@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}All Snippets{% endblock %}
+
+{% block sidebar %}
+    <!-- Actions Section -->
+    <div class="sidebar-section">
+        <h3>ACTIONS</h3>
+        <a href="{{ url_for('index') }}" class="sidebar-link {% if not active_tag and not active_lang %}active{% endif %}">
+            &#x25B8; All Snippets
+        </a>
+        <a href="{{ url_for('create_snippet') }}" class="sidebar-link">
+            &#x25B8; Create New
+        </a>
+    </div>
+
+    <!-- Tag Filters Section -->
+    {% if all_tags %}
+        <div class="sidebar-section">
+            <h3>FILTER BY TAG</h3>
+            <!-- Link to remove tag filter -->
+            <a href="{{ url_for('index', lang=active_lang) }}" 
+               class="sidebar-link {% if not active_tag %}active{% endif %}">
+                — All Tags
+            </a>
+            {% for tag in all_tags %}
+                <a href="{{ url_for('index', tag=tag.name, lang=active_lang) }}" 
+                   class="sidebar-link {% if active_tag == tag.name %}active{% endif %}">
+                    {{ tag.name }}
+                </a>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- Language Filters Section -->
+    {% if unique_languages %}
+        <div class="sidebar-section">
+            <h3>FILTER BY LANGUAGE</h3>
+            <!-- Link to remove language filter -->
+            <a href="{{ url_for('index', tag=active_tag) }}" 
+               class="sidebar-link {% if not active_lang %}active{% endif %}">
+                — All Languages
+            </a>
+            {% for lang in unique_languages %}
+                <a href="{{ url_for('index', lang=lang, tag=active_tag) }}" 
+                   class="sidebar-link {% if active_lang == lang %}active{% endif %}">
+                    {{ lang | upper }}
+                </a>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+    <h1>Snippet Library</h1>
+
+    {% if active_tag %}
+        <p style="margin-top: -20px; color: var(--accent-pink);">Currently filtering by Tag: <span class="tag-button active">{{ active_tag }}</span></p>
+    {% elif active_lang %}
+        <p style="margin-top: -20px; color: var(--accent-pink);">Currently filtering by Language: <span class="tag-button active">{{ active_lang | upper }}</span></p>
+    {% endif %}
+
+    {% if snippets %}
+        {% for snippet in snippets %}
+        <div class="snippet-card">
+            <h3 class="card-title">
+                <a href="{{ url_for('snippet_detail', snippet_id=snippet.id) }}">{{ snippet.title }}</a>
+                <span class="card-language">Language: {{ snippet.language | default('N/A', true) | upper }}</span>
+            </h3>
+            
+            {% if snippet.tags %}
+                <p>
+                    {% for tag in snippet.tags %}
+                        <a href="{{ url_for('index', tag=tag.name, lang=active_lang) }}" class="tag-button">{{ tag.name }}</a>
+                    {% endfor %}
+                </p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>No snippets found. {% if active_tag or active_lang %}Try <a href="{{ url_for('index') }}">viewing all</a> or <a href="{{ url_for('create_snippet') }}">creating a new one</a>.{% else %}Why not <a href="{{ url_for('create_snippet') }}">create one</a>?{% endif %}</p>
+    {% endif %}
+{% endblock %}

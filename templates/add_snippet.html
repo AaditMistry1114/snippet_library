@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Create New Snippet{% endblock %}
+
+{% block content %}
+    <h1>Create New Snippet</h1>
+    
+    <div class="form-card">
+        <form method="POST" action="{{ url_for('create_snippet') }}">
+            
+            <div class="input-group">
+                <label for="title" class="input-label">Title</label>
+                <p class="input-description">A short, descriptive name for your snippet.</p>
+                <input type="text" id="title" name="title" required placeholder="e.g., Python Flask DB Initialization" class="styled-input">
+            </div>
+
+            <div class="input-group input-group-inline">
+                <div style="flex: 1; margin-right: 15px;">
+                    <label for="language" class="input-label">Language</label>
+                    <p class="input-description">Used for syntax highlighting.</p>
+                    <input type="text" id="language" name="language" placeholder="e.g., python, javascript" class="styled-input">
+                </div>
+                <div style="flex: 1;">
+                    <label for="tags" class="input-label">Tags</label>
+                    <p class="input-description">Comma-separated keywords (no spaces).</p>
+                    <input type="text" id="tags" name="tags" placeholder="e.g., flask,db,utility" class="styled-input">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="code" class="input-label">Code Snippet</label>
+                <p class="input-description">Paste your code block below. Ensure proper indentation.</p>
+                <textarea id="code" name="code" rows="20" required placeholder="// Start coding here..." class="styled-textarea"></textarea>
+            </div>
+
+            <button type="submit" class="cta-button submit-button">
+                &#x2728; Save Snippet &rarr;
+            </button>
+        </form>
+    </div>
+{% endblock %}
+
+{% block head %}
+<style>
+    /* Specific Styles for Create Snippet Components */
+    .form-card { 
+        padding: 40px; 
+    }
+    .input-label {
+        color: var(--accent-yellow); /* Making labels stand out */
+        font-size: 1.1em;
+        font-weight: 600;
+        margin-top: 15px;
+        display: block;
+    }
+    .input-description {
+        font-size: 0.8em;
+        color: #aaa; /* Subdued helper text */
+        margin: 4px 0 8px 0;
+    }
+    .input-group {
+        margin-bottom: 25px;
+    }
+    .input-group-inline {
+        display: flex;
+        gap: 15px;
+    }
+    .styled-input, .styled-textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #19191a; 
+        border-radius: 6px;
+        background-color: #1e1e1f; /* Slightly lighter background than mid */
+        color: var(--text-light);
+        box-sizing: border-box;
+        transition: border-color 0.3s, box-shadow 0.3s;
+        font-family: inherit;
+    }
+    .styled-textarea {
+        font-family: monospace;
+        line-height: 1.4;
+        min-height: 250px;
+    }
+    .styled-input:focus, .styled-textarea:focus {
+        border-color: var(--accent-pink);
+        box-shadow: 0 0 0 2px rgba(33, 24, 210, 0.842); /* Subtle pink glow */
+        outline: none;
+    }
+    .submit-button {
+        padding: 15px 20px;
+        font-size: 1.1em;
+        letter-spacing: 1px;
+    }
+</style>
+{% endblock %}

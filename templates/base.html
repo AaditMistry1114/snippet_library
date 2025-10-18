@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snippet Library - {% block title %}{% endblock %}</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='pygments_style.css') }}">
+    
+    <style>
+        /* General Aesthetic (Dracula Inspired & UI Match) */
+        :root {
+            --bg-dark: #282a36;        
+            --bg-mid: #383a59;         
+            --bg-deep: #21232c;        
+            --text-light: #f8f8f2;     
+            --accent-green: #50fa7b;   
+            --accent-pink: #ff79c6;    
+            --accent-purple: #bd93f9;  
+        }
+
+        /* Basic Styling */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            background-color: var(--bg-deep); 
+            color: var(--text-light); 
+            min-height: 100vh;
+        }
+        
+        /* Layout Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 200px 1fr; 
+            min-height: calc(100vh - 60px); 
+        }
+
+        /* Container for Main Content */
+        .content-container { 
+            padding: 20px 40px;
+        }
+
+        /* --- Header --- */
+        header { 
+            background-color: var(--bg-mid); 
+            padding: 15px 40px; 
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { 
+            font-size: 1.5em; 
+            font-weight: bold; 
+            letter-spacing: 0.5px; /* Added spacing */
+            color: var(--accent-green); 
+        }
+        
+        /* New styling for the word 'LIBRARY' to use the secondary accent color */
+        .logo span {
+            color: var(--accent-pink);
+            font-weight: 600; 
+            margin-left: 2px;
+        }
+
+        nav a { 
+            margin-left: 20px; 
+            font-weight: 500; 
+            color: var(--text-light); 
+            transition: color 0.2s;
+        }
+        nav a:hover { color: var(--accent-pink); }
+        
+        /* --- Sidebar (Impressive & Clean Focus) --- */
+        .sidebar {
+            background-color: var(--bg-mid);
+            padding: 0; 
+            border-right: 1px solid #282a36;
+            padding-top: 20px; 
+        }
+        .sidebar-section {
+            padding: 0 15px 15px 15px; 
+            margin-bottom: 25px;
+        }
+        .sidebar-section h3 {
+            color: var(--accent-pink); 
+            font-size: 0.9em; 
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+            border-bottom: none;
+            margin-top: 0;
+            margin-bottom: 12px;
+            padding: 0 5px; 
+        }
+        .sidebar a {
+            display: block;
+            padding: 8px 10px; 
+            margin: 2px 0; 
+            border-radius: 4px; 
+            color: var(--text-light);
+            font-size: 0.9em;
+            transition: color 0.2s, background-color 0.2s;
+        }
+        .sidebar a:hover {
+            color: var(--accent-pink);
+            background-color: #44475a80; 
+        }
+        .sidebar a.active {
+            color: var(--accent-green);
+            font-weight: bold;
+            background-color: #44475a; 
+            border-left: 3px solid var(--accent-green); 
+            padding-left: 7px;
+        }
+
+        /* General Content Styles */
+        h1 { 
+            color: var(--accent-green); 
+            border-bottom: 2px solid var(--bg-mid); 
+            padding-bottom: 5px; 
+            margin-top: 0;
+            margin-bottom: 30px;
+        }
+        h2, h3 { 
+            color: var(--accent-green); 
+            border-bottom: 2px solid var(--bg-mid); 
+            padding-bottom: 5px; 
+            margin-top: 30px;
+        }
+        a { color: var(--accent-purple); text-decoration: none; transition: color 0.2s; }
+        a:hover { color: var(--accent-green); text-decoration: underline; }
+
+        /* Card Component Styling */
+        .snippet-card { 
+            background-color: var(--bg-mid); 
+            border-radius: 8px; 
+            padding: 20px; 
+            margin-bottom: 20px; 
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); 
+        }
+        .card-title a { 
+            color: var(--accent-pink); 
+            font-size: 1.5em; 
+            display: block;
+            margin-bottom: 5px;
+        }
+        .card-language { 
+            display: block; 
+            font-size: 0.9em; 
+            color: var(--accent-purple); 
+        }
+
+        /* Tag Component */
+        .tag-button { 
+            display: inline-block; 
+            padding: 4px 8px; 
+            margin-right: 5px; 
+            margin-bottom: 5px; 
+            background-color: #6272a4; 
+            color: var(--text-light); 
+            border-radius: 4px; 
+            font-size: 0.8em; 
+            font-weight: 500; 
+            transition: all 0.2s;
+        }
+        .tag-button:hover { 
+            background-color: var(--accent-purple); 
+            color: var(--bg-dark); 
+            text-decoration: none; 
+        }
+        .tag-button.active { 
+            background-color: var(--accent-green); 
+            color: var(--bg-dark); 
+        }
+
+        /* Form Styling */
+        .form-card { 
+            background-color: var(--bg-mid); 
+            border-radius: 12px; 
+            padding: 30px; 
+            margin-top: 20px; 
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            border-top: 5px solid var(--accent-green);
+        }
+        .input-group label { color: var(--accent-pink); }
+
+        /* Pygments Code Blocks */
+        .highlight { border-radius: 8px; overflow-x: auto; padding: 15px; line-height: 1.4; margin-top: 15px; }
+
+        /* Action Buttons for Detail Page */
+        .action-buttons {
+            margin-bottom: 20px;
+        }
+        /* ... (Action Button styles remain the same) ... */
+    </style>
+
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <header>
+        <div class="logo">
+            SNIPPET <span>LIBRARY</span>
+        </div>
+        <nav>
+            <a href="{{ url_for('index') }}">View All</a>
+            <a href="{{ url_for('create_snippet') }}">New Snippet</a>
+        </nav>
+    </header>
+    
+    <div class="main-grid">
+        <aside class="sidebar">
+            {% block sidebar %}
+                <div class="sidebar-section">
+                    <h3>ACTIONS</h3>
+                    <a href="{{ url_for('index') }}">All Snippets</a>
+                    <a href="{{ url_for('create_snippet') }}">Create New</a>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h3>FILTERS</h3>
+                    <p style="font-size: 0.9em; color: #aaa; padding: 0 10px;">(Filters appear on Home Page)</p>
+                </div>
+            {% endblock %}
+        </aside>
+        
+        <main class="content-container">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>
